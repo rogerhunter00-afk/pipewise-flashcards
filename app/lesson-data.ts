@@ -1,0 +1,26 @@
+export const lesson = {
+  title: 'Watts per metre',
+  summary: 'The rate of heat escaping from every metre of pipe run.',
+  cards: [
+    { label: 'Core idea', prompt: 'What does W/m tell you?', answer: 'How many watts of heat escape from each metre of pipe, continuously while the line is live.' },
+    { label: 'Meaning', prompt: 'What is a watt?', answer: 'A rate of energy flow — the same unit used to rate a kettle or a light bulb.' },
+    { label: 'Why per metre?', prompt: 'Why express pipe heat loss in W/m instead of one total?', answer: 'Because heat loss scales with the length of the run, and pipe runs vary.' },
+    { label: 'Formula', prompt: 'How do you find the total heat loss?', answer: 'Multiply heat loss per metre by pipe length: W/m × m = W.' },
+    { label: 'Worked example', prompt: 'What is the loss from 60 m of pipe at 44 W/m?', answer: '44 × 60 = 2,640 W, or 2.64 kW.' },
+    { label: 'Compare', prompt: 'What is the loss from 60 m of pipe at 70 W/m?', answer: '70 × 60 = 4,200 W, or 4.2 kW.' },
+    { label: 'Difference', prompt: 'What is the saving between 70 W/m and 44 W/m over 60 m?', answer: '1,560 W — roughly 1.6 kW, comparable to a domestic kettle running continuously.' },
+    { label: 'Annual impact', prompt: 'What does that ~1.6 kW difference mean over a year?', answer: 'About 14,000 kWh of avoided heat loss over 8,760 hours.' },
+    { label: 'Fuel input', prompt: 'Why is the boiler fuel saving larger than the heat-loss saving?', answer: 'At around 80% boiler efficiency, producing 14,000 kWh of heat takes roughly 17,500 kWh of gas.' },
+    { label: 'Bare pipe', prompt: 'How much might a bare 2-inch steam pipe at 175°C lose?', answer: 'Roughly 900–1,000 W/m — far more than an insulated pipe.' },
+    { label: 'Big win', prompt: 'What does the first 20 mm of lagging achieve?', answer: 'It removes more than 90% of the bare-pipe heat loss. Even thin lagging is transformative.' },
+    { label: 'Extra thickness', prompt: 'Why go from 20 mm to 50 mm lagging?', answer: 'For the last few percent of energy saving and a better touch-temperature safety margin.' },
+    { label: 'Units', prompt: 'How do W/m, W/mK and W/m²K differ?', answer: 'W/m is pipe heat loss. W/mK is material conductivity (lower is better). W/m²K is a surface heat-transfer coefficient.' },
+  ],
+  questions: [
+    { prompt: 'A 60 m main loses 44 W/m. What is its total heat loss?', options: ['0.73 kW', '2.64 kW', '4.40 kW', '26.4 kW'], answer: 1, explanation: '44 W/m × 60 m = 2,640 W = 2.64 kW.' },
+    { prompt: 'Which unit directly tells you what a pipe run is costing in heat loss?', options: ['W/m', 'W/mK', 'W/m²K', 'kWh/mK'], answer: 0, explanation: 'W/m is the rate of heat loss for each metre of pipe.' },
+    { prompt: 'Why can annual energy loss be found from kW × operating hours?', options: ['Length cancels out', 'Power × time gives energy', 'Efficiency becomes 100%', 'Gas is measured in watts'], answer: 1, explanation: 'A kW is a rate; multiplying it by hours gives kWh of energy.' },
+    { prompt: 'What is the main effect of the first 20 mm of lagging on a bare steam pipe?', options: ['About 10% less loss', 'About 50% less loss', 'Over 90% less loss', 'No measurable change'], answer: 2, explanation: 'The initial insulation thickness delivers the largest reduction.' },
+    { prompt: 'What does a lower W/mK value mean for insulation?', options: ['It conducts less heat', 'It loses more heat per metre', 'It is always thicker', 'It has a hotter surface'], answer: 0, explanation: 'W/mK is thermal conductivity, so lower is better for insulation.' },
+  ],
+} as const;
