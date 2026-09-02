@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { lesson } from './lesson-data';
+import { lessons } from './lesson-data';
 
 type Mode = 'cards' | 'quiz';
 
@@ -10,6 +10,7 @@ function Arrow({ direction }: { direction: 'left' | 'right' }) {
 }
 
 export default function Home() {
+  const [lessonIndex, setLessonIndex] = useState(0);
   const [mode, setMode] = useState<Mode>('cards');
   const [cardIndex, setCardIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -19,6 +20,7 @@ export default function Home() {
   const [quizFinished, setQuizFinished] = useState(false);
   const touchStart = useRef<number | null>(null);
 
+  const lesson = lessons[lessonIndex];
   const card = lesson.cards[cardIndex];
   const question = lesson.questions[questionIndex];
 
@@ -27,7 +29,7 @@ export default function Home() {
       Math.min(Math.max(current + direction, 0), lesson.cards.length - 1),
     );
     setRevealed(false);
-  }, []);
+  }, [lesson.cards.length]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -70,6 +72,16 @@ export default function Home() {
     setRevealed(false);
   }
 
+  function selectLesson(nextIndex: number) {
+    setLessonIndex(nextIndex);
+    setCardIndex(0);
+    setQuestionIndex(0);
+    setAnswer(null);
+    setScore(0);
+    setQuizFinished(false);
+    setRevealed(false);
+  }
+
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -81,21 +93,36 @@ export default function Home() {
           <button className={mode === 'cards' ? 'active' : ''} onClick={() => switchMode('cards')}>Learn</button>
           <button className={mode === 'quiz' ? 'active' : ''} onClick={() => switchMode('quiz')}>Test</button>
         </nav>
-        <div className="lesson-count" aria-label="One lesson available">
-          <span>01</span><span className="lesson-count-label">lesson</span>
+        <div className="lesson-count" aria-label={`${lessons.length} lessons available`}>
+          <span>{String(lessons.length).padStart(2, '0')}</span><span className="lesson-count-label">lessons</span>
         </div>
       </header>
 
       <section className="workspace">
         <aside className="lesson-panel">
           <div>
-            <p className="eyebrow">Lesson 01 · Heat loss</p>
+            <p className="eyebrow">Lesson {String(lessonIndex + 1).padStart(2, '0')} · {lesson.category}</p>
             <h1>{lesson.title}</h1>
             <p className="lesson-summary">{lesson.summary}</p>
           </div>
-          <div className="reference-pill">
-            <span className="heat-dot" aria-hidden="true" />
-            <span><strong>60 m example</strong><small>44 W/m → 2.64 kW</small></span>
+          <div className="lesson-footer">
+            <div className="lesson-picker" aria-label="Choose a lesson">
+              {lessons.map((item, index) => (
+                <button
+                  key={item.title}
+                  className={index === lessonIndex ? 'active' : ''}
+                  onClick={() => selectLesson(index)}
+                  aria-label={`Lesson ${index + 1}: ${item.title}`}
+                  aria-current={index === lessonIndex ? 'page' : undefined}
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </button>
+              ))}
+            </div>
+            <div className="reference-pill">
+              <span className="heat-dot" aria-hidden="true" />
+              <span><strong>{lesson.referenceTitle}</strong><small>{lesson.referenceDetail}</small></span>
+            </div>
           </div>
         </aside>
 
@@ -137,7 +164,7 @@ export default function Home() {
                 <span className="score-ring">{score}/{lesson.questions.length}</span>
                 <div>
                   <p className="eyebrow">Test complete</p>
-                  <h2>{score === lesson.questions.length ? 'Perfect recall.' : score >= 3 ? 'Solid work.' : 'Worth one more pass.'}</h2>
+                  <h2>{score === lesson.questions.length ? 'Perfect recall.' : score >= Math.ceil(lesson.questions.length * .6) ? 'Solid work.' : 'Worth one more pass.'}</h2>
                   <p>Your score stays in this browser session only.</p>
                 </div>
                 <button className="primary-button" onClick={restartQuiz}>Try again</button>

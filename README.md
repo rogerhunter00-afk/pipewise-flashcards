@@ -2,9 +2,10 @@
 
 A minimal, iPhone-landscape-first flashcard and multiple-choice learning tool.
 
-## Current lesson
+## Current lessons
 
-**Watts per metre** — pipe heat loss, worked examples, insulation impact, boiler efficiency, and the difference between W/m, W/mK, and W/m²K.
+- **Watts per metre** — pipe heat loss, worked examples, insulation impact, boiler efficiency, and the difference between W/m, W/mK, and W/m²K.
+- **Gearbox lubrication** — grease components, PAG chemistry, RENOLIT/OPUS comparison, temperature and EP tests, compatibility, and incorrect-oil top-ups.
 
 ## Add another topic
 
